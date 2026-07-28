@@ -4,3 +4,6 @@
 
 # Local export output (rebuilt by CI for GitHub Pages)
 /build/
+
+# Local Claude Code tooling state
+/.claude/

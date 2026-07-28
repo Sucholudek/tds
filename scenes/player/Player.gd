@@ -23,6 +23,7 @@ var xp_to_level := 10.0
 
 var _fire_timer := 0.0
 var _facing := Vector3.FORWARD
+var _joystick
 
 @onready var pickup_area: Area3D = $PickupArea
 @onready var pickup_shape: CollisionShape3D = $PickupArea/CollisionShape3D
@@ -46,17 +47,24 @@ func _physics_process(delta: float) -> void:
 	if get_tree().paused:
 		return
 
-	var input_vector := Vector3.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-		input_vector.z -= 1
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-		input_vector.z += 1
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		input_vector.x -= 1
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		input_vector.x += 1
+	if not is_instance_valid(_joystick):
+		_joystick = get_tree().get_first_node_in_group("virtual_joystick")
 
-	input_vector = input_vector.normalized()
+	var input_vector := Vector3.ZERO
+	if _joystick and _joystick.visible and _joystick.output.length() > 0.05:
+		input_vector.x = _joystick.output.x
+		input_vector.z = _joystick.output.y
+	else:
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+			input_vector.z -= 1
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+			input_vector.z += 1
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			input_vector.x -= 1
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			input_vector.x += 1
+		input_vector = input_vector.normalized()
+
 	velocity.x = input_vector.x * speed
 	velocity.z = input_vector.z * speed
 	velocity.y = 0.0
