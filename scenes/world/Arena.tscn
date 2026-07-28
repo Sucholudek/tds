@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://gu6m663k54b3"]
+
+[ext_resource type="Script" uid="uid://dcvcahdpnnqt3" path="res://scenes/world/Arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/UpgradeMenu.tscn" id="4_upgrade"]
+[ext_resource type="PackedScene" path="res://scenes/ui/EndScreen.tscn" id="5_end"]
+[ext_resource type="PackedScene" path="res://scenes/world/Obstacle.tscn" id="6_obstacle"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(80, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.15, 0.19, 0.15, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ns"]
+size = Vector3(84, 4, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ns"]
+size = Vector3(84, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.45, 0.45, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_we"]
+size = Vector3(2, 4, 64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_we"]
+size = Vector3(2, 4, 64)
+
+[node name="Arena" type="Node3D" unique_id=771635194]
+script = ExtResource("1_arena")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1564163200]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("StandardMaterial3D_floor")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1610424612]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=798850262]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
+light_energy = 1.1
+light_bake_mode = 1
+shadow_enabled = true
+
+[node name="WallContainer" type="Node3D" parent="." unique_id=588629096]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+
+[node name="WallNorth" type="StaticBody3D" parent="WallContainer" unique_id=468555569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -31)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallContainer/WallNorth" unique_id=1434254077]
+shape = SubResource("BoxShape3D_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallContainer/WallNorth" unique_id=912134659]
+mesh = SubResource("BoxMesh_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallSouth" type="StaticBody3D" parent="WallContainer" unique_id=696703346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 31)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallContainer/WallSouth" unique_id=1144377177]
+shape = SubResource("BoxShape3D_ns")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallContainer/WallSouth" unique_id=1469569186]
+mesh = SubResource("BoxMesh_ns")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallWest" type="StaticBody3D" parent="WallContainer" unique_id=2054031973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 2, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallContainer/WallWest" unique_id=426146307]
+shape = SubResource("BoxShape3D_we")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallContainer/WallWest" unique_id=1850680816]
+mesh = SubResource("BoxMesh_we")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="WallEast" type="StaticBody3D" parent="WallContainer" unique_id=848710984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 2, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallContainer/WallEast" unique_id=159347765]
+shape = SubResource("BoxShape3D_we")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WallContainer/WallEast" unique_id=1720692432]
+mesh = SubResource("BoxMesh_we")
+surface_material_override/0 = SubResource("StandardMaterial3D_wall")
+
+[node name="ObstacleContainer" type="Node3D" parent="." unique_id=5911660]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0, 0)
+
+[node name="Obstacle1" parent="ObstacleContainer" unique_id=107133337 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -10)
+
+[node name="Obstacle2" parent="ObstacleContainer" unique_id=756567726 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -10)
+
+[node name="Obstacle3" parent="ObstacleContainer" unique_id=1587022656 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 10)
+
+[node name="Obstacle4" parent="ObstacleContainer" unique_id=645174176 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 10)
+
+[node name="Obstacle5" parent="ObstacleContainer" unique_id=769343378 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -17)
+
+[node name="Obstacle6" parent="ObstacleContainer" unique_id=110911744 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="Obstacle7" parent="ObstacleContainer" unique_id=1522984600 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Obstacle8" parent="ObstacleContainer" unique_id=455082465 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, 0)
+
+[node name="Obstacle9" parent="ObstacleContainer" unique_id=1603891247 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -20)
+
+[node name="Obstacle10" parent="ObstacleContainer" unique_id=834440444 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 20)
+
+[node name="Obstacle11" parent="ObstacleContainer" unique_id=703763330 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -20)
+
+[node name="Obstacle12" parent="ObstacleContainer" unique_id=2099545011 instance=ExtResource("6_obstacle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 20)
+
+[node name="EnemyContainer" type="Node3D" parent="." unique_id=2034524695]
+
+[node name="Player" parent="." unique_id=1701339413 instance=ExtResource("2_player")]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=536141159]
+
+[node name="HUD" parent="UILayer" unique_id=398237520 instance=ExtResource("3_hud")]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UpgradeMenu" parent="UILayer" unique_id=677031181 instance=ExtResource("4_upgrade")]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndScreen" parent="UILayer" unique_id=1934421036 instance=ExtResource("5_end")]
+grow_horizontal = 2
+grow_vertical = 2
