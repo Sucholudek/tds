@@ -54,6 +54,8 @@ func _physics_process(delta: float) -> void:
 	if _joystick and _joystick.visible and _joystick.output.length() > 0.05:
 		input_vector.x = _joystick.output.x
 		input_vector.z = _joystick.output.y
+	elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		input_vector = _get_mouse_follow_vector()
 	else:
 		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
 			input_vector.z -= 1
@@ -79,6 +81,28 @@ func _physics_process(delta: float) -> void:
 		if target:
 			_shoot(target)
 			_fire_timer = fire_rate
+
+
+## Direction (magnitude 0..1) from the player toward the mouse cursor's
+## position on the ground plane, with a soft stop near the cursor.
+func _get_mouse_follow_vector() -> Vector3:
+	var mouse_pos := get_viewport().get_mouse_position()
+	var ray_origin := camera.project_ray_origin(mouse_pos)
+	var ray_dir := camera.project_ray_normal(mouse_pos)
+	if absf(ray_dir.y) < 0.0001:
+		return Vector3.ZERO
+	var t := -ray_origin.y / ray_dir.y
+	if t < 0.0:
+		return Vector3.ZERO
+	var target := ray_origin + ray_dir * t
+
+	var to_target: Vector3 = target - global_position
+	to_target.y = 0.0
+	var dist := to_target.length()
+	if dist < 0.05:
+		return Vector3.ZERO
+	var magnitude := clampf(dist / 1.5, 0.0, 1.0)
+	return (to_target / dist) * magnitude
 
 
 func _find_nearest_enemy():
