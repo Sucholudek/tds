@@ -14,6 +14,7 @@ var _spawn_timer := 1.0
 
 
 func _ready() -> void:
+	GameManager.arena_yaw = wall_container.rotation.y
 	player.died.connect(_on_player_died)
 	player.leveled_up.connect(_on_player_leveled_up)
 	upgrade_menu.chosen.connect(_on_upgrade_chosen)

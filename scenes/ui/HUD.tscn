@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yi7rcqg6hlj0" path="res://scenes/ui/HUD.gd" id="1_hud"]
 [ext_resource type="Script" uid="uid://00m0ttnaxkiw" path="res://scenes/ui/VirtualJoystick.gd" id="2_joystick"]
+[ext_resource type="Script" path="res://scenes/ui/MiniMap.gd" id="3_minimap"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_bg"]
 bg_color = Color(0.1, 0.1, 0.12, 0.7)
@@ -81,6 +82,17 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 18
 text = "Kills: 0"
 horizontal_alignment = 2
+
+[node name="MiniMap" type="Control" parent="."]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 62.0
+offset_right = -20.0
+offset_bottom = 182.0
+mouse_filter = 2
+script = ExtResource("3_minimap")
 
 [node name="VirtualJoystick" type="Control" parent="." unique_id=532265943]
 anchors_preset = 15

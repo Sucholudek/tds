@@ -12,6 +12,7 @@ const ARENA_HALF_SIZE := Vector2(40.0, 30.0) # half-extents of the playable aren
 var time_left := ROUND_DURATION
 var round_active := false
 var kills := 0
+var arena_yaw := 0.0 # Y rotation of the arena's wall/floor container, radians
 
 func start_round() -> void:
 	time_left = ROUND_DURATION
