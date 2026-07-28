@@ -27,7 +27,7 @@ func _on_time_updated(t: float) -> void:
 
 
 func _on_kills_updated(k: int) -> void:
-	kills_label.text = "Zabójstwa: %d" % k
+	kills_label.text = "Kills: %d" % k
 
 
 func _on_health_changed(hp: float, max_hp: float) -> void:
@@ -38,4 +38,4 @@ func _on_health_changed(hp: float, max_hp: float) -> void:
 func _on_xp_changed(xp: float, xp_to_level: float, level: int) -> void:
 	xp_bar.max_value = xp_to_level
 	xp_bar.value = xp
-	level_label.text = "Poziom %d" % level
+	level_label.text = "Level %d" % level

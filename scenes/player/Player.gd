@@ -142,13 +142,13 @@ func _offer_level_up() -> void:
 
 func _roll_upgrade_choices() -> Array:
 	var pool := [
-		{"id": "damage", "name": "Obrażenia +25%", "desc": "Zwiększ obrażenia pocisków."},
-		{"id": "fire_rate", "name": "Szybkostrzelność +20%", "desc": "Strzelaj częściej."},
-		{"id": "speed", "name": "Szybkość +15%", "desc": "Szybsze poruszanie się."},
-		{"id": "max_health", "name": "Zdrowie +20", "desc": "Zwiększ maks. zdrowie i ulecz się."},
-		{"id": "pickup_range", "name": "Zasięg zbierania +30%", "desc": "Przyciągaj XP z większej odległości."},
-		{"id": "projectile", "name": "Dodatkowy pocisk", "desc": "Wystrzeliwuj jeden dodatkowy pocisk."},
-		{"id": "pierce", "name": "Przebicie +1", "desc": "Pociski przebijają dodatkowego wroga."},
+		{"id": "damage", "name": "Damage +25%", "desc": "Increase bullet damage."},
+		{"id": "fire_rate", "name": "Fire Rate +20%", "desc": "Shoot more often."},
+		{"id": "speed", "name": "Speed +15%", "desc": "Move faster."},
+		{"id": "max_health", "name": "Health +20", "desc": "Increase max health and heal."},
+		{"id": "pickup_range", "name": "Pickup Range +30%", "desc": "Attract XP from farther."},
+		{"id": "projectile", "name": "Extra Projectile", "desc": "Fire an extra projectile."},
+		{"id": "pierce", "name": "Pierce +1", "desc": "Bullets pierce one more enemy."},
 	]
 	pool.shuffle()
 	return pool.slice(0, 3)

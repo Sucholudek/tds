@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/UpgradeMenu.tscn" id="4_upgrade"]
 [ext_resource type="PackedScene" path="res://scenes/ui/EndScreen.tscn" id="5_end"]
 [ext_resource type="PackedScene" path="res://scenes/world/Obstacle.tscn" id="6_obstacle"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="7_pause"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
 size = Vector2(80, 60)
@@ -159,5 +160,9 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="EndScreen" parent="UILayer" unique_id=1934421036 instance=ExtResource("5_end")]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" parent="UILayer" instance=ExtResource("7_pause")]
 grow_horizontal = 2
 grow_vertical = 2
